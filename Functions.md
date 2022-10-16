@@ -31,16 +31,17 @@ Example:
 ```
 # Filter
 ## filter
-Select a filter preset.
+Select a filter preset and the corresponding mode.
 
 Options:
 * min: the lower bound of the filter in Hz
 * max: the upper bound of the filter in Hz
+* mode: the mode
 
 Example:
 ```
-{"type": "filter", "channel": 6, "key": 2, "trx": 0, "options": {"min": "-50", "max": "50"}}
-{"type": "filter", "channel": 6, "key": 3, "trx": 0, "options": {"min": "1250", "max": "1750"}}
+{"type": "filter", "channel": 6, "key": 2, "trx": 0, "options": {"min": "-50", "max": "50", "mode": "CW"}}
+{"type": "filter", "channel": 6, "key": 3, "trx": 0, "options": {"min": "1250", "max": "1750", "mode": "DIGU"}}
 ```
 ## filter_width
 Control the filter width with a poti or encoder control.
@@ -101,6 +102,26 @@ Example:
 {"type": "rx_balance", "channel": 1, "key": 2, "trx": 0, "vfo": "VFOA"}
 {"type": "rx_balance", "channel": 2, "key": 2, "trx": 0, "vfo": "VFOB"}
 ```
+## set_rx_volume
+Set the volume of a specific VFO to a specific value in dB.
+
+Options:
+* volume: the volume in dB (-60..0)
+
+Example:
+```
+{"type": "set_rx_volume", "channel": 1, "key": 0, "trx": 0, "vfo": "VFOA", "options": {"volume": "-20"}}
+```
+## set_rx_balance
+Set the balance of a specific VFO to a specific value.
+
+Options:
+* balance: the balance (-40..40)
+
+Example:
+```
+{"type": "set_rx_balance", "channel": 1, "key": 0, "trx": 0, "vfo": "VFOA", "options": {"volume": "20"}}
+```
 ## rx_mixer
 Control the volume and balance for VFO A and B with a single poti control. This function is useful especially for split mode operation in a pile up.
 
@@ -108,10 +129,26 @@ Example:
 ```
 {"type": "rx_mixer", "channel": 0, "key": 0, "trx": 0}
 ```
+## set_rx_mixer
+Set the volume and balance for VFO A and B to specific values. This function is useful especially for split mode operation in a pile up.
+
+Options:
+* volume_a: the volume for VFO A in dB (-60..0)
+* volume_b: the volume for VFO B in dB (-60..0)
+* balance_a: the balance for VFO A (-40..40)
+* balance_b: the balance for VFO B (-40..40)
+
+Example:
+```
+{"type": "set_rx_mixer", "channel": 0, "key": 0, "trx": 0, "options": {"volume_a": "0", "volume_b": "0", "balance_a": "-40", "balance_b": "40"}}
+{"type": "set_rx_mixer", "channel": 0, "key": 1, "trx": 0, "options": {"volume_a": "0", "volume_b": "-60", "balance_a": "0", "balance_b": "0"}}
+{"type": "set_rx_mixer", "channel": 0, "key": 2, "trx": 0, "options": {"volume_a": "-60", "volume_b": "0", "balance_a": "0", "balance_b": "0"}}
+```
 # Mode
-Select a specific mode.
 
 ## mode
+Select a specific mode.
+
 Example:
 ```
 {"type": "mode", "channel": 7, "key": 0, "trx": 0, "options": {"mode": "CW"}}
@@ -154,6 +191,7 @@ Options:
 * step: the step size in Hz (only for `encoder`)
 * direction: the turning direction, either `default or `reverse` (only for `encoder`)
 * speed: the turning speed, either `static` or `dynamic` (only for `encoder`)
+* range: the maximum deviation of the rit in each direction in Hz ("1000" => -1000Hz - 1000Hz)
 
 Example:
 ```
@@ -161,6 +199,9 @@ Example:
 ```
 ## enable_rit
 Toggle the rit.
+
+Options:
+* reset: reset the rit to 0 when it is enabled or disabled
 
 Example:
 ```
@@ -174,13 +215,17 @@ Options:
 * step: the step size in Hz (only for `encoder`)
 * direction: the turning direction, either `default or `reverse` (only for `encoder`)
 * speed: the turning speed, either `static` or `dynamic` (only for `encoder`)
+* range: the maximum deviation of the xit in each direction in Hz ("1000" => -1000Hz - 1000Hz)
 
 Example:
 ```
-{"type": "xit", "channel": 2, "key": 8, "trx": 0}
+{"type": "xit", "channel": 2, "key": 8, "trx": 0, "options": {"range": "1000"}}
 ```
 ## enable_xit
 Toggle the xit.
+
+Options:
+* reset: reset the xit to 0 when it is enabled or disabled
 
 Example:
 ```
