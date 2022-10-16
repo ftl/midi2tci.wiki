@@ -205,7 +205,7 @@ Options:
 
 Example:
 ```
-"type": "enable_rit", "channel": 6, "key": 0, "trx": 0}
+"type": "enable_rit", "channel": 6, "key": 0, "trx": 0, "options": {"reset": "true"}}
 ```
 ## xit
 Control the xit frequency with a poti or encoder control.
